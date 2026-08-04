@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-apple-bg: #1e1e1e;
+  --color-apple-sidebar: #2b2d31;
+  --color-apple-border: #3f4148;
+  --color-apple-blue: #0a84ff;
+  --color-apple-red: #ff453a;
+  --color-apple-orange: #ff9f0a;
+}
+
+@layer base {
+  body {
+    @apply bg-apple-bg text-white antialiased m-0 p-0 font-sans select-none overflow-hidden;
+  }
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+/* Drag region for frameless window */
+.drag-region {
+  -webkit-app-region: drag;
+}
+.no-drag-region {
+  -webkit-app-region: no-drag;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
